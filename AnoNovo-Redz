@@ -1464,6 +1464,76 @@ function redzlib:MakeWindow(Configs)
 	
 	local UISizeX, UISizeY = unpack(redzlib.Save.UISize)
 	local MainFrame = InsertTheme(Create("ImageButton", ScreenGui, {
+
+-- ✨ NEW YEAR PARTICLES (NO SPECIAL CHARACTERS)
+
+local ParticleFolder = Instance.new("Folder")
+ParticleFolder.Name = "NewYearParticles"
+ParticleFolder.Parent = MainFrame
+
+local ParticleEnabled = true
+
+local ParticleColors = {
+    Color3.fromRGB(255, 215, 100),
+    Color3.fromRGB(255, 245, 210),
+    Color3.fromRGB(210, 165, 65)
+}
+
+for i = 1, 15 do
+    local Particle = Instance.new("Frame")
+
+    local Size = math.random(3, 6)
+
+    Particle.Name = "GoldenParticle"
+    Particle.Size = UDim2.fromOffset(Size, Size)
+    Particle.Position = UDim2.new(
+        math.random(),
+        0,
+        math.random(),
+        0
+    )
+    Particle.BackgroundColor3 =
+        ParticleColors[math.random(1, #ParticleColors)]
+
+    Particle.BackgroundTransparency = 0.2
+    Particle.BorderSizePixel = 0
+    Particle.ZIndex = 1
+    Particle.Parent = ParticleFolder
+
+    local Corner = Instance.new("UICorner")
+    Corner.CornerRadius = UDim.new(1, 0)
+    Corner.Parent = Particle
+
+    task.spawn(function()
+        while ParticleEnabled and Particle.Parent do
+            local Tween = TweenService:Create(
+                Particle,
+                TweenInfo.new(
+                    math.random(10, 20) / 10,
+                    Enum.EasingStyle.Sine,
+                    Enum.EasingDirection.InOut
+                ),
+                {
+                    BackgroundTransparency = 1,
+                    Position = UDim2.new(
+                        math.random(),
+                        0,
+                        math.random(),
+                        0
+                    )
+                }
+            )
+
+            Tween:Play()
+            Tween.Completed:Wait()
+
+            if Particle.Parent then
+                Particle.BackgroundTransparency = 0.2
+            end
+        end
+    end)
+end
+
 		Size = UDim2.fromOffset(UISizeX, UISizeY),
 		Position = UDim2.new(0.5, -UISizeX/2, 0.5, -UISizeY/2),
 		BackgroundTransparency = 0.03,
