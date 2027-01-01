@@ -1462,11 +1462,16 @@ function redzlib:MakeWindow(Configs)
 		end
 	end;LoadFile()
 	
-	local UISizeX, UISizeY = unpack(redzlib.Save.UISize)
-	local MainFrame = InsertTheme(Create("ImageButton", ScreenGui, {
+local UISizeX, UISizeY = unpack(redzlib.Save.UISize)
 
--- ✨ NEW YEAR PARTICLES (NO SPECIAL CHARACTERS)
+local MainFrame = InsertTheme(Create("ImageButton", ScreenGui, {
+    Size = UDim2.fromOffset(UISizeX, UISizeY),
+    Position = UDim2.new(0.5, -UISizeX/2, 0.5, -UISizeY/2),
+    BackgroundTransparency = 0.03,
+    Name = "Hub"
+}), "Main")
 
+-- NEW YEAR PARTICLES
 local ParticleFolder = Instance.new("Folder")
 ParticleFolder.Name = "NewYearParticles"
 ParticleFolder.Parent = MainFrame
@@ -1481,20 +1486,12 @@ local ParticleColors = {
 
 for i = 1, 15 do
     local Particle = Instance.new("Frame")
-
     local Size = math.random(3, 6)
 
     Particle.Name = "GoldenParticle"
     Particle.Size = UDim2.fromOffset(Size, Size)
-    Particle.Position = UDim2.new(
-        math.random(),
-        0,
-        math.random(),
-        0
-    )
-    Particle.BackgroundColor3 =
-        ParticleColors[math.random(1, #ParticleColors)]
-
+    Particle.Position = UDim2.new(math.random(), 0, math.random(), 0)
+    Particle.BackgroundColor3 = ParticleColors[math.random(1, #ParticleColors)]
     Particle.BackgroundTransparency = 0.2
     Particle.BorderSizePixel = 0
     Particle.ZIndex = 1
@@ -1515,12 +1512,7 @@ for i = 1, 15 do
                 ),
                 {
                     BackgroundTransparency = 1,
-                    Position = UDim2.new(
-                        math.random(),
-                        0,
-                        math.random(),
-                        0
-                    )
+                    Position = UDim2.new(math.random(), 0, math.random(), 0)
                 }
             )
 
@@ -1534,14 +1526,10 @@ for i = 1, 15 do
     end)
 end
 
-		Size = UDim2.fromOffset(UISizeX, UISizeY),
-		Position = UDim2.new(0.5, -UISizeX/2, 0.5, -UISizeY/2),
-		BackgroundTransparency = 0.03,
-		Name = "Hub"
-	}), "Main")
-	Make("Gradient", MainFrame, {
-		Rotation = 45
-	})MakeDrag(MainFrame)
+Make("Gradient", MainFrame, {
+    Rotation = 45
+})
+MakeDrag(MainFrame)
 	
 	local MainCorner = Make("Corner", MainFrame)
 	
